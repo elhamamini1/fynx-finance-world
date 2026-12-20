@@ -1,6 +1,6 @@
 from pathlib import Path
 import re,html,json
-root=Path(__file__).resolve().parents[1];base='https://ea-la.github.io/fynx-finance-world';urls=[]
+root=Path(__file__).resolve().parents[1];base='https://elhamamini1.github.io/fynx-finance-world';urls=[]
 for p in root.glob('*.html'):
  s=p.read_text();private=p.name in ['admin-login.html','dashboard.html']
  s=re.sub(r'<!-- search-identity:start -->.*?<!-- search-identity:end -->','',s,flags=re.S)
