@@ -14,7 +14,7 @@ form.addEventListener('submit',async event=>{
   const result=await response.json();if(!response.ok||result.accepted!==true)throw Error(result.error||'We could not save your request. Please try again.');
   document.getElementById('formView').hidden=true;document.getElementById('formView').style.display='none';
   const done=document.getElementById('successView');done.hidden=false;done.style.display='block';done.setAttribute('tabindex','-1');done.focus();
- }catch(error){status(error.name==='AbortError'?'The request took too long. Please try again.':error.message||'Connection unavailable. Please try again.',true);}
+ }catch(error){status(error.name==='AbortError'?'The request took too long. Please try again.':error instanceof TypeError?'We could not reach the waitlist. Try again, or email support@fynxfinanceworld.com.':error.message,true);}
  finally{clearTimeout(timer);button.disabled=false;button.textContent='Join the waitlist';}
 });
 })();

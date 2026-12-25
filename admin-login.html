@@ -1,31 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Money Management Owner Sign-In | Fynx</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap');
-:root{--bg:#0E1512;--surface:#161F1B;--surface2:#1D2822;--border:#2A3A33;--text:#EDEFEA;--muted:#8FA096;--brass:#C9A24B;--red:#D2665A;--green:#5CBE8A}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}.top{height:68px;border-bottom:1px solid #22302A;display:flex;align-items:center;justify-content:space-between;padding:0 32px}.brand{display:flex;gap:9px;align-items:center;color:inherit;text-decoration:none}.mark{width:27px;height:27px;border-radius:6px;display:grid;place-items:center;border:1px solid #8A7333;color:var(--brass);background:rgba(201,162,75,.12);font-family:Fraunces,serif}.back{color:var(--muted);text-decoration:none;font-size:13px}.main{display:grid;place-items:center;padding:64px 20px}.card{width:100%;max-width:460px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px}.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:9px;padding:4px;margin-bottom:26px}.tab{border:0;background:transparent;color:var(--muted);padding:9px;border-radius:7px;cursor:pointer;font-weight:600}.tab.active{background:var(--surface);color:var(--text)}h1{font-family:Fraunces,serif;font-size:31px;margin:0 0 10px}.intro{color:var(--muted);font-size:13px;margin-bottom:23px}.field{margin-bottom:15px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--text);font:14px Inter,sans-serif}.field input:focus{outline:none;border-color:#8A7333}.submit{width:100%;padding:13px;border:0;border-radius:9px;background:var(--brass);color:#241B08;font-weight:700;cursor:pointer}.submit:disabled{opacity:.6}.forgot{display:block;width:100%;margin-top:12px;border:0;background:transparent;color:var(--brass);font:500 12px Inter;cursor:pointer;text-align:center}.message{display:none;margin-top:15px;padding:11px 13px;border-radius:8px;font-size:12px;word-break:break-word}.error{display:block;color:var(--red);border:1px solid rgba(210,102,90,.4);background:rgba(210,102,90,.08)}.success{display:block;color:var(--green);border:1px solid rgba(92,190,138,.4);background:rgba(92,190,138,.08)}.help{margin-top:16px;color:var(--muted);font-size:11px;line-height:1.6}.hidden{display:none}@media(max-width:560px){.top{padding:0 20px}.card{padding:25px}}
-</style><meta name="description" content="Sign in to the Fynx money-management owner workspace."><!-- search-identity:start --><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://ea-la.github.io/fynx-finance-world/admin-login.html"><meta property="og:title" content="Money Management Owner Sign-In | Fynx"><meta property="og:description" content="Sign in to the Fynx money-management owner workspace."><meta property="og:url" content="https://ea-la.github.io/fynx-finance-world/admin-login.html"><meta property="og:type" content="website"><!-- search-identity:end --></head>
-<body>
-<header class="top"><a class="brand" href="index.html"><span class="mark">F</span><span>Fynx Owner</span></a><a class="back" href="index.html">Public website</a></header>
-<main class="main"><section class="card">
-<div class="tabs"><button class="tab active" id="loginTab">Log in</button><button class="tab" id="signupTab">Create owner account</button></div>
-<div id="loginView"><h1>Owner login</h1><p class="intro">Only approved owner accounts can open the private dashboard.</p><form id="loginForm"><div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="email" required></div><div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" minlength="6" required></div><button class="submit" id="loginBtn">Log in</button><button type="button" class="forgot" id="forgotBtn">Forgot password?</button></form></div>
-<div id="signupView" class="hidden"><h1>Create your account</h1><p class="intro">Create your Firebase login. You must then approve its UID in Firestore before the dashboard opens.</p><form id="signupForm"><div class="field"><label>Full name</label><input id="signupName" type="text" autocomplete="name" required></div><div class="field"><label>Email</label><input id="signupEmail" type="email" autocomplete="email" required></div><div class="field"><label>Password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required></div><button class="submit" id="signupBtn">Create account</button></form></div>
-<div id="message" class="message"></div><p class="help">Public visitors still use the Join Waitlist page. Creating an account here does not automatically give dashboard access.</p>
-</section></main>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Sign-In | FYNX Money</title>
+<meta name="description" content="Owner sign-in for FYNX Money.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/app.css">
+<!-- search-identity:start --><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://elhamamini1.github.io/fynx-finance-world/admin-login.html"><meta property="og:title" content="Owner Sign-In | FYNX Money"><meta property="og:description" content="Owner sign-in for FYNX Money."><meta property="og:url" content="https://elhamamini1.github.io/fynx-finance-world/admin-login.html"><meta property="og:type" content="website"><meta property="og:site_name" content="FYNX Money"><meta property="og:image" content="https://elhamamini1.github.io/fynx-finance-world/assets/share.png"><meta name="twitter:card" content="summary_large_image"><!-- search-identity:end --></head>
+<body class="on-black">
+<style>.box{width:min(440px,100% - 40px);margin:0 auto;padding:clamp(40px,9vh,96px) 0}.box .brand{margin-bottom:44px}.box form{display:grid;gap:18px;background:#fff;color:#000;padding:28px;border-radius:3px;margin:28px 0 18px}.box form .btn{background:#000;color:#fff;border-color:#000}.box form .btn:hover{background:#2b2b2b}.box h1{font-size:40px}</style>
+<main class="box"><a class="brand" href="index.html" aria-label="FYNX Money home"><svg viewBox="0 0 30 36" fill="none" aria-hidden="true"><path d="M3 32C3 18 11 3 17 3c9 0 8 15-1 24L7 34M14 5c-3 10 0 20 12 28" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>FYNX</b><span>Money</span></a><h1>Owner sign-in</h1><p class="lead" style="font-size:16px;margin-top:12px">Use your FYNX account. Only owner accounts can get in.</p>
+<form id="f"><div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div><div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div><button class="btn" id="go">Sign in</button><p class="message" id="msg" role="alert" style="margin:0"></p></form>
+<button class="link" id="forgot" type="button">Email me a password reset link</button></main>
 <script type="module">
-import{initializeApp}from'https://www.gstatic.com/firebasejs/12.2.0/firebase-app.js';
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,signOut,sendPasswordResetEmail}from'https://www.gstatic.com/firebasejs/12.2.0/firebase-auth.js';
-import{getFirestore,doc,getDoc}from'https://www.gstatic.com/firebasejs/12.2.0/firebase-firestore.js';
-const firebaseConfig={apiKey:'AIzaSyDGSYIB_YIpbWyUMJ1d-v00-xADnvaWckk',authDomain:'fynx-c7a28.firebaseapp.com',projectId:'fynx-c7a28',storageBucket:'fynx-c7a28.firebasestorage.app',messagingSenderId:'1011050657868',appId:'1:1011050657868:web:2c5ad5a1b275e6c9b05ce9',measurementId:'G-SDW6273VYJ'};
-const OWNER_EMAIL='ha6876122@gmail.com';
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);const message=document.getElementById('message');
-function msg(text,type){message.textContent=text;message.className='message '+type}function tab(signup){signupView.classList.toggle('hidden',!signup);loginView.classList.toggle('hidden',signup);signupTab.classList.toggle('active',signup);loginTab.classList.toggle('active',!signup);message.className='message'}
-loginTab.onclick=()=>tab(false);signupTab.onclick=()=>tab(true);
-async function isApproved(user){if((user.email||'').toLowerCase()===OWNER_EMAIL)return true;const snap=await getDoc(doc(db,'admins',user.uid));return snap.exists()&&snap.data().active===true}
-loginForm.addEventListener('submit',async e=>{e.preventDefault();loginBtn.disabled=true;loginBtn.textContent='Checking...';try{const cred=await signInWithEmailAndPassword(auth,loginEmail.value.trim(),loginPassword.value);if(!(await isApproved(cred.user))){await signOut(auth);throw new Error('This account is not approved. Add an admins document in Firestore using this UID: '+cred.user.uid)}location.href='dashboard.html'}catch(err){msg(err.message.replace('Firebase: ',''),'error');loginBtn.disabled=false;loginBtn.textContent='Log in'}});
-forgotBtn.onclick=async()=>{const email=loginEmail.value.trim();if(!email){msg('Enter your email first, then click Forgot password.','error');return}try{await sendPasswordResetEmail(auth,email);msg('Password reset email sent. Check your inbox and spam folder.','success')}catch(err){msg(err.message.replace('Firebase: ',''),'error')}};
-signupForm.addEventListener('submit',async e=>{e.preventDefault();signupBtn.disabled=true;signupBtn.textContent='Creating...';try{const cred=await createUserWithEmailAndPassword(auth,signupEmail.value.trim(),signupPassword.value);await updateProfile(cred.user,{displayName:signupName.value.trim()});const uid=cred.user.uid;await signOut(auth);msg('Account created. Your UID is: '+uid+' — create Firestore document admins/'+uid+' with field active = true, then log in.','success')}catch(err){msg(err.message.replace('Firebase: ',''),'error')}finally{signupBtn.disabled=false;signupBtn.textContent='Create account'}});
-</script></body></html>
+import { signIn, isOwner, leave, resetPassword } from './assets/owner.js';
+const $ = id => document.getElementById(id), say = t => { $('msg').textContent = t; };
+const WHY = { 'auth/invalid-credential': 'That email and password do not match.', 'auth/wrong-password': 'That email and password do not match.', 'auth/user-not-found': 'That email and password do not match.', 'auth/too-many-requests': 'Too many tries. Wait a few minutes, then try again.', 'auth/network-request-failed': 'We could not connect. Check your connection and try again.', 'auth/invalid-email': 'Enter a full email address.', 'auth/multi-factor-auth-required': 'This account uses two-step sign-in, which this page does not support yet.' };
+$('f').onsubmit = async e => {
+  e.preventDefault(); $('go').disabled = true; $('go').textContent = 'Signing in'; say('');
+  try {
+    await signIn($('em').value.trim(), $('pw').value);
+    if (await isOwner()) { location.href = new URLSearchParams(location.search).get('to') === 'legacy' ? 'legacy/app.html' : 'product-preview.html'; return; }
+    await leave(); say('This account does not have owner access. Its email may also need to be confirmed first.');
+  } catch (err) { say(WHY[err.code] || 'Sign-in did not work. Try again.'); }
+  $('go').disabled = false; $('go').textContent = 'Sign in';
+};
+$('forgot').onclick = async () => {
+  const email = $('em').value.trim(); if (!email) { say('Enter your email first.'); $('em').focus(); return; }
+  try { await resetPassword(email); say('If that email has an account, a reset link is on its way.'); } catch (err) { say(WHY[err.code] || 'The email was not sent. Try again.'); }
+};
+</script>
+</body>
+</html>
