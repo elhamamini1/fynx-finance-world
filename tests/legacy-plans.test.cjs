@@ -1,0 +1,8 @@
+'use strict';
+const test = require('node:test'), a = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), P = require('../legacy/plans.js'), { SECTIONS } = require('../backend/legacy/service.cjs'), C = require('../legacy/account.js');
+const file = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+test('billing is off, and guides, export and deletion are never locked', () => { a.equal(P.BILLING, false); for (const f of P.NEVER_LOCKED) for (const p of [...P.PLANS.map(x => x.id), 'expired']) a.equal(P.allows(p, f), true); a.equal(P.allows('free', 'business'), false); a.equal(P.allows('private', 'business'), true); });
+test('the pricing page matches the plan settings', () => { const h = file('legacy/pricing.html'); for (const p of P.PLANS) a.ok(h.includes('$' + p.year), p.name); });
+test('the app and the server split a plan the same way', () => a.deepEqual(C.SECTIONS, SECTIONS));
+test('private pages are kept out of search and the site map', () => { for (const f of ['legacy/app.html', 'product-preview.html', 'dashboard.html', 'admin-login.html']) a.ok(file(f).includes('content="noindex'), f); a.ok(!/app<|product-preview|dashboard|admin-login/.test(file('sitemap.xml'))); });
+test('no live secret is in the site files', () => { const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === '.git' ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]); for (const f of walk(path.join(__dirname, '..')).filter(f => /\.(js|cjs|html|md|py)$/.test(f))) a.ok(!/(sk|rk)_live_[A-Za-z0-9]{8}|BEGIN (RSA )?PRIVATE KEY-/.test(fs.readFileSync(f, 'utf8')), f); });

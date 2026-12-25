@@ -24,7 +24,7 @@ $('f').onsubmit = async e => {
   e.preventDefault(); $('go').disabled = true; $('go').textContent = 'Signing in'; say('');
   try {
     await signIn($('em').value.trim(), $('pw').value);
-    if (await isOwner()) { location.href = 'product-preview.html'; return; }
+    if (await isOwner()) { location.href = new URLSearchParams(location.search).get('to') === 'legacy' ? 'legacy/app.html' : 'product-preview.html'; return; }
     await leave(); say('This account does not have owner access. Its email may also need to be confirmed first.');
   } catch (err) { say(WHY[err.code] || 'Sign-in did not work. Try again.'); }
   $('go').disabled = false; $('go').textContent = 'Sign in';
