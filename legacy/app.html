@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private Workspace | FYNX Legacy</title>
+<meta name="description" content="The private FYNX Legacy workspace. Owner sign-in required.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="legacy.css">
+<!-- search-identity:start --><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://elhamamini1.github.io/fynx-finance-world/legacy/app"><meta property="og:title" content="Private Workspace | FYNX Legacy"><meta property="og:description" content="The private FYNX Legacy workspace. Owner sign-in required."><meta property="og:url" content="https://elhamamini1.github.io/fynx-finance-world/legacy/app"><meta property="og:type" content="website"><meta property="og:site_name" content="FYNX Legacy"><meta property="og:image" content="https://elhamamini1.github.io/fynx-finance-world/assets/share.png"><meta name="twitter:card" content="summary_large_image"><!-- search-identity:end --></head>
+<body class="app-body">
+<div class="gate" id="gate" role="status">Checking your access</div>
+<div class="app legacy" id="app" hidden>
+<aside class="side"><a class="brand" href="../index.html" aria-label="FYNX home"><svg viewBox="0 0 30 36" fill="none" aria-hidden="true"><path d="M3 32C3 18 11 3 17 3c9 0 8 15-1 24L7 34M14 5c-3 10 0 20 12 28" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>FYNX</b><span>Legacy</span></a><div class="switch" role="group" aria-label="FYNX product"><a href="../product-preview.html">Money</a><a href="app.html" aria-current="page">Legacy</a></div><nav id="nav" aria-label="Legacy workspace"></nav><div class="end" id="end"></div></aside>
+<main class="work" id="work" tabindex="-1" style="outline:0"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="phrase-words.js"></script>
+<script src="model.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+<script type="module">
+import { requireOwner, leave } from '../assets/owner.js';
+requireOwner(() => window.FynxLegacyApp.start({ onSignOut: leave }));
+</script>
+</body>
+</html>

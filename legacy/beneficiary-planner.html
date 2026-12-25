@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beneficiary Planner With Backup Shares | FYNX Legacy</title>
+<meta name="description" content="Plan who receives what, with first choice and backup shares that must reach 100%. See what happens to each share if someone is no longer there.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json" data-crumbs>{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FYNX Legacy", "item": "https://elhamamini1.github.io/fynx-finance-world/legacy/"}, {"@type": "ListItem", "position": 2, "name": "Plan who receives what", "item": "https://elhamamini1.github.io/fynx-finance-world/legacy/beneficiary-planner"}]}</script>
+<!-- search-identity:start --><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://elhamamini1.github.io/fynx-finance-world/legacy/beneficiary-planner"><meta property="og:title" content="Beneficiary Planner With Backup Shares | FYNX Legacy"><meta property="og:description" content="Plan who receives what, with first choice and backup shares that must reach 100%. See what happens to each share if someone is no longer there."><meta property="og:url" content="https://elhamamini1.github.io/fynx-finance-world/legacy/beneficiary-planner"><meta property="og:type" content="website"><meta property="og:site_name" content="FYNX Legacy"><meta property="og:image" content="https://elhamamini1.github.io/fynx-finance-world/assets/share.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.fynxfinanceworld.com/#organization", "name": "FYNX", "url": "https://www.fynxfinanceworld.com/", "founder": {"@type": "Person", "name": "Elham Amini"}}, {"@type": "WebSite", "@id": "https://elhamamini1.github.io/fynx-finance-world/#website", "name": "FYNX Money and Legacy", "url": "https://elhamamini1.github.io/fynx-finance-world/", "publisher": {"@id": "https://www.fynxfinanceworld.com/#organization"}}, {"@type": "WebPage", "@id": "https://elhamamini1.github.io/fynx-finance-world/legacy/beneficiary-planner#webpage", "name": "Beneficiary Planner With Backup Shares | FYNX Legacy", "description": "Plan who receives what, with first choice and backup shares that must reach 100%. See what happens to each share if someone is no longer there.", "url": "https://elhamamini1.github.io/fynx-finance-world/legacy/beneficiary-planner", "isPartOf": {"@id": "https://elhamamini1.github.io/fynx-finance-world/#website"}}]}</script><!-- search-identity:end --></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap">
+<a class="brand" href="../index.html" aria-label="FYNX home"><svg viewBox="0 0 30 36" fill="none" aria-hidden="true"><path d="M3 32C3 18 11 3 17 3c9 0 8 15-1 24L7 34M14 5c-3 10 0 20 12 28" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>FYNX</b></a>
+<div class="duo" role="group" aria-label="FYNX products"><a href="../index.html">Money</a><a href="../legacy/" aria-current="page">Legacy</a></div>
+<nav aria-label="Main">
+<a class="hide-s" href="../legacy/pricing">Pricing</a>
+<a class="hide-s" href="../legacy/security">Security</a>
+<details class="products"><summary>More from FYNX</summary><ul>
+<li><a href="https://fynxnews.com/">FYNX News<small>Market news, tools and lessons</small></a></li>
+<li><a href="https://fynxfunded.com">FYNX Funded<small>Funded trading platform</small></a></li>
+<li><a href="https://apps.apple.com/us/app/fynx-finance-world/id6752357210">FYNX for iPhone<small>On the App Store</small></a></li>
+<li><a href="https://blog.fynxnews.com/">FYNX Journal<small>Product updates</small></a></li>
+</ul></details>
+<a class="btn" href="../waitlist.html">Join waitlist</a>
+</nav></div></header>
+<main id="main"><div class="page-head on-black"><div class="wrap"><p class="crumb"><a href="./">FYNX Legacy</a></p><h1>Plan who receives what</h1><p class="lead">Enter shares for first choices and backups. Then take someone away and see what happens to their part.</p></div></div>
+<div class="wrap" style="padding:clamp(28px,5vw,56px) 0 0"><div class="tool"><div class="grid2"><div><div class="field" style="max-width:260px;margin-bottom:18px"><label for="estate">Amount to share, in dollars</label><input id="estate" inputmode="decimal" value="250,000" autocomplete="off"></div>
+<table id="planner"><thead><tr><th>Name</th><th>First, %</th><th>Backup, %</th></tr></thead><tbody></tbody><tfoot><tr><td>Total</td><td id="ta">100%</td><td id="tb">100%</td></tr></tfoot></table><button type="button" class="btn line" id="addRow" style="margin-top:14px">Add a person</button></div>
+<div><div class="field" style="max-width:320px;margin-bottom:18px"><label for="gone">What if this person is no longer there?</label><select id="gone"><option value="">No one</option></select></div><div class="result" id="planOut" role="status"></div></div></div><p class="fine" style="margin-top:14px">Example names and shares. A backup’s part is worked out from the backup shares of everyone else. Nothing you enter is saved or sent.</p></div></div>
+<div class="prose wrap"><div class="g2"><div><h2>A plan is not a beneficiary form</h2></div><div><p>Retirement accounts, life insurance and many brokerage accounts pass to the person named on the provider’s own form. FINRA notes that a transfer-on-death designation takes priority over a will. If the form is out of date, your newer wishes may not count.</p><p>FYNX Legacy keeps the two apart. It records your wishes, records what you checked with each provider, and warns you when they disagree. Read FINRA’s guide, <a href="https://www.finra.org/investors/insights/when-brokerage-account-holder-dies">When a brokerage account holder dies</a>.</p></div></div>
+<div class="g2" style="margin-top:56px"><div><h2>When to look again</h2></div><div><ul><li>Marriage, divorce or a new child</li><li>A death in the family</li><li>Moving an account to another firm</li><li>Moving to another state or country</li></ul></div></div></div>
+<div class="after"><div class="wrap"><h2>More planning tools</h2><ul><li><a href="crypto-inheritance">Crypto recovery checklist</a></li><li><a href="bitcoin-inheritance">Could your bitcoin be recovered?</a></li><li><a href="digital-asset-planning">List your digital assets</a></li><li><a href="estate-organizer">Estimate your estate</a></li><li><a href="business-succession">Test your business cover</a></li><li><a href="family-emergency-planner">Make a family guide</a></li><li><a href="pricing">Proposed pricing</a></li><li><a href="security">Privacy and security</a></li></ul></div></div></main>
+<footer class="foot on-black"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="../index.html" aria-label="FYNX home"><svg viewBox="0 0 30 36" fill="none" aria-hidden="true"><path d="M3 32C3 18 11 3 17 3c9 0 8 15-1 24L7 34M14 5c-3 10 0 20 12 28" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>FYNX</b></a><p>Manage your wealth with Money. Protect what you’ve built with Legacy.</p></div>
+<div><h2>Products</h2><ul><li><a href="../index.html">FYNX Money</a></li><li><a href="../how-it-works.html">How Money works</a></li><li><a href="../faq.html">Money questions</a></li><li><a href="../legacy/">FYNX Legacy</a></li><li><a href="../legacy/pricing">Legacy pricing</a></li><li><a href="../legacy/security">Legacy security</a></li></ul></div>
+<div><h2>FYNX</h2><ul><li><a href="https://www.fynxfinanceworld.com/about.html">About</a></li><li><a href="https://fynxnews.com/">FYNX News</a></li><li><a href="https://fynxfunded.com">FYNX Funded</a></li><li><a href="../waitlist.html">Join the waitlist</a></li><li><a href="mailto:support@fynxfinanceworld.com">Email support</a></li><li><a href="../admin-login.html" rel="nofollow">Owner sign-in</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="../terms.html">Terms</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../refund.html">Refunds</a></li><li><a href="../risk-disclosure.html">Risk disclosure</a></li></ul></div>
+</div>
+<div class="legal"><p>© 2026 FYNX Finance World. Founded by Elham Amini.</p><p>Trading and investing involve substantial risk. FYNX is not a bank, broker-dealer, investment adviser, tax adviser or law firm.</p></div>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+<script src="phrase-words.js"></script>
+<script src="model.js"></script>
+<script src="tools.js"></script>
+</body>
+</html>

@@ -79,3 +79,9 @@ textarea{width:100%;min-height:180px;border:1px solid #767676;border-radius:3px;
   .stats div{padding:14px 12px}
 }
 @media(max-width:360px){.side .brand span{display:none}}
+/* Product switcher, shared by FYNX Money and FYNX Legacy */
+.switch{display:grid;grid-template-columns:1fr 1fr;border:1px solid #8a8a8a;border-radius:3px;margin:-10px 0 20px}
+.switch a{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--on-mute);text-decoration:none;font-size:15px}
+.switch a:hover{color:#fff}
+.switch a[aria-current]{background:#fff;color:#000;font-weight:700}
+@media(max-width:900px){.switch{margin:0 0 8px}}

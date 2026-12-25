@@ -1,6 +1,6 @@
-# FYNX Money
+# FYNX Money and FYNX Legacy
 
-Landing page, waitlist and private owner workspace for FYNX Money. Plain HTML, CSS and JavaScript on GitHub Pages, with no build step.
+Landing pages, waitlist and private owner workspaces for both products. Plain HTML, CSS and JavaScript on GitHub Pages, with no build step.
 
 | File | What it is |
 | --- | --- |
@@ -10,6 +10,9 @@ Landing page, waitlist and private owner workspace for FYNX Money. Plain HTML, C
 | `product-preview.html`, `assets/app.js` | Private workspace. Records stay in the browser that made them |
 | `dashboard.html` | People on the waitlist |
 | `assets/owner.js` | Access check. The Firestore rules decide who is an owner |
+| `legacy/` | FYNX Legacy: public pages, workspace (`app.html`) and shared rules (`model.js`) |
+| `backend/legacy/` | Account service for Legacy. Not deployed and off by default |
+| `docs/legacy/` | Start with the README there |
 
 This repository is public, so never put real balances, customer details or secret keys in it.
 

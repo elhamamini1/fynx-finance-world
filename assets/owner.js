@@ -6,7 +6,7 @@ import { getFirestore, doc, collection, getDocs, deleteDoc, query, limit } from 
 
 const app = initializeApp({ apiKey: 'AIzaSyDGSYIB_YIpbWyUMJ1d-v00-xADnvaWckk', authDomain: 'fynx-c7a28.firebaseapp.com', projectId: 'fynx-c7a28', storageBucket: 'fynx-c7a28.firebasestorage.app', messagingSenderId: '1011050657868', appId: '1:1011050657868:web:2c5ad5a1b275e6c9b05ce9' });
 const auth = getAuth(app), db = getFirestore(app);
-const SIGN_IN = 'admin-login.html';
+const SIGN_IN = new URL('../admin-login.html', import.meta.url).href;
 
 export async function isOwner() {
   try { await getDocs(query(collection(db, 'waitlist'), limit(1))); return true; }
@@ -16,7 +16,7 @@ export function requireOwner(ready) {
   const gate = document.getElementById('gate');
   let done = false;
   onAuthStateChanged(auth, async user => {
-    if (!user) { location.replace(SIGN_IN); return; }
+    if (!user) { location.replace(SIGN_IN + (location.pathname.includes('/legacy/') ? '?to=legacy' : '')); return; }
     if (done) return;
     try {
       if (!(await isOwner())) { await signOut(auth); return; }
