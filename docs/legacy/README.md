@@ -29,6 +29,6 @@ python3 tests/money_browser.py
 AXE=path/to/axe.min.js python3 tests/legacy_browser.py
 ```
 
-Results on 24 December 2026: 43 of 43 rules and server tests passed. 310 of 310 browser checks passed in Chrome at 1280, 768, 390 and 340 pixels wide, including automated accessibility checks on every page and screen. FYNX Money browser tests finished with no errors. Owner sign-in was replaced by a stand-in.
+Results on 24 December 2026: 43 of 43 rules and server tests passed. 311 of 311 browser checks passed in Chrome at 1280, 768, 390 and 340 pixels wide, including automated accessibility checks on every page and screen. FYNX Money browser tests finished with no errors. Owner sign-in was replaced by a stand-in.
 
 Not tested: a real owner sign-in, real Firestore, Safari and Firefox, a real phone, a screen reader used by a person, or anyone outside FYNX.

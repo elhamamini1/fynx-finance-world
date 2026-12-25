@@ -229,6 +229,8 @@ ${state.accounts.length ? state.accounts.map(a => `<div class="line-row"><div><b
 
   function start(o = {}) {
     opts = o; state = load();
+    /* Lets FYNX Legacy see that these are sample figures. Never overwrites something already saved. */
+    try { if (!localStorage.getItem(KEY)) save(); } catch (e) { stored = false; }
     $('nav').innerHTML = NAV.map(([k, n]) => `<button type="button" data-go="${k}">${n}</button>`).join('');
     $('end').innerHTML = (opts.ownerLink ? `<a class="item" href="${esc(opts.ownerLink)}">Waitlist</a>` : '') + (opts.onSignOut ? '<button type="button" id="out">Sign out</button>' : '');
     if (opts.onSignOut) $('out').onclick = opts.onSignOut;
