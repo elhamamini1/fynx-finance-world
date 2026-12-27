@@ -114,7 +114,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 }
 @media(max-width:560px){
   .wrap{width:calc(100% - 40px)}
-  .masthead .products{display:none}
+  .masthead .wrap:has(.products){display:grid;grid-template-columns:auto 1fr;height:auto;gap:4px 12px;padding-block:8px}
+  .masthead .wrap:has(.products) .duo{justify-self:end}
+  .masthead .wrap:has(.products) nav{grid-column:1/-1;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .masthead .products summary{min-height:44px}
+  .masthead .products ul{left:0;right:auto;top:100%;width:min(280px,calc(100vw - 40px));max-height:calc(100dvh - 132px);overflow-y:auto;overscroll-behavior:contain}
   .foot .cols{gap:32px 20px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
