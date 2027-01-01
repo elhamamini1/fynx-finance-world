@@ -17,5 +17,6 @@ test('all Money and Legacy product menus, including recovery pages, use the owne
     assert.equal((menu[1].match(/<a href=/g)||[]).length,4,file);
     assert.match(menu[1],/Purchases paused/,file);
   }
-  assert.ok(count>=19);
+  // The two first pages link to it in their footer instead (home-pages.test.cjs).
+  assert.ok(count>=17,String(count));
 });

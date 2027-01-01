@@ -49,12 +49,11 @@ with sync_playwright() as p:
 
     # public tools
     T = lambda s: g.inner_text(s)
-    g.goto(U + 'legacy/'); check('demo starts empty', 'Nothing here yet' in T('#seen'))
-    for _ in range(4): g.click('#demo .opt:last-of-type')
-    check('demo without a plan finds nothing', '0 of 4' in T('#demo')); g.click('#again'); check('demo hides amounts', '$' not in T('#seen'), T('#seen'))
-    for _ in range(4):
-        q = T('#demo h3'); g.click(f"#demo .opt:text-is('{'Dana Whitlock' if 'contact' in q or 'attorney' in q else 'Omar Haddad' if 'crypto' in q else 'Whitlock Estate Law, client file'}')")
-    check('demo with a plan finds everything', '4 of 4' in T('#demo'), T('#demo'))
+    g.goto(U + 'legacy/'); see = lambda w, k: (g.select_option('#who', w), g.click(f'[data-go={k}]'), T('#view'))[2]
+    check('family view: first call', 'Dana Whitlock' in T('#view')); check('family view hides amounts', 'Bitcoin savings' in see('maya', 'accounts') and '$' not in T('#view'), T('#view')); check('helper cannot see accounts', 'not shared this with Omar' in see('omar', 'accounts')); check('partner sees the business only', 'Payroll' in see('lena', 'business') and 'not shared' in see('lena', 'papers')); check('no plan finds nothing', 'Nothing here yet' in see('none', 'accounts'))
+    for name, n in [('home', 0), ('scattered', 1), ('plan', 2)]: g.click(f'.ss button >> nth={n}'); check('picture ' + name, g.get_attribute(f'.ss button >> nth={n}', 'aria-pressed') == 'true')
+    g = page(390, 844); g.goto(U); check('phone menu starts closed', not g.is_visible('#nav')); g.click('.mn'); check('phone menu opens', g.is_visible('#nav a >> nth=1')); g.keyboard.press('Escape'); check('phone menu closes', not g.is_visible('#nav'))
+    g = page(reduced_motion='reduce'); g.goto(U + 'legacy/'); check('no motion when asked', g.get_attribute('.ss button >> nth=2', 'aria-pressed') == 'true' and not g.is_visible('.ps')); g = page(); T = lambda s: g.inner_text(s)
     g.goto(U + 'legacy/bitcoin-inheritance'); check('btc device only', 'Probably lost' in T('#btcOut')); g.check('#fPhrase'); g.check('#fHelp'); check('btc phrase', 'Very likely' in T('#btcOut')); g.check('#fExtra'); check('btc passphrase', 'Not recoverable' in T('#btcOut')); g.select_option('#btcWhere', 'held'); check('btc exchange', 'legal authority' in T('#btcOut'))
     g.goto(U + 'legacy/beneficiary-planner'); check('planner', '$150,000' in T('#planOut')); g.select_option('#gone', '0'); check('planner backup', '$175,000' in T('#planOut') and '$75,000' in T('#planOut'), T('#planOut')); g.fill('#planner .a >> nth=0', '70'); check('planner refuses 110%', 'come to 110%' in T('#planOut'), T('#planOut'))
     g.goto(U + 'legacy/estate-organizer'); check('organizer', all(x in T('#orgOut') for x in ['$228,000', '$93,000', '$135,000', '1 without a value', 'Funded accounts are not counted']), T('#orgOut')); g.click('#org [data-x="4"]'); check('organizer remove', '$228,000' in T('#orgOut .big'))
