@@ -5,6 +5,7 @@ Landing pages, waitlist and private owner workspaces for both products. Plain HT
 | File | What it is |
 | --- | --- |
 | `index.html`, `how-it-works.html`, `faq.html`, legal pages | Public site |
+| `index.html`, `legacy/index.html`, `assets/home.css`, `assets/home.js` | The two first pages, in the same style as FYNX Data, API and Enterprise. Inner pages still use `assets/site.css` |
 | `waitlist.html`, `public-waitlist.js` | Sign-up form. Posts to the `webWaitlist` function, whose allowed origins are in `FYNX-web/backend/business-public.cjs` |
 | `admin-login.html` | Owner sign-in |
 | `product-preview.html`, `assets/app.js` | Private workspace. Records stay in the browser that made them |

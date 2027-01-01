@@ -22,15 +22,21 @@ with sync_playwright() as p:
     # behaviour
     c=b.new_context(viewport={'width':1280,'height':860});pg=c.new_page();pg.on('pageerror',lambda e:errs.append(('beh',str(e))))
     pg.route('**/assets/owner.js',lambda r:r.fulfill(content_type='text/javascript',body=STUB))
-    pg.goto(U+'index.html');T=lambda i:pg.inner_text('#'+i)
-    print('hero',T('oTotal'),T('oTrades'),T('oTax'),T('oFree'),T('oNote'),'| room',T('rLeft'),T('rText'))
-    pg.fill('#trades','999999');print(T('oFree'),T('oNote'));pg.fill('#cash','');pg.fill('#broker','');print(T('oFree'),T('oNote'))
-    pg.select_option('#size','100000');pg.select_option('#limit','10');print(T('rLeft'),T('rText'))
+    pg.goto(U+'index.html');T=lambda i:pg.inner_text('#'+i);V=lambda k:pg.locator(f'[data-v={k}]').first.inner_text()
+    def need(name,got,want):
+        if got!=want:errs.append((name,got,want))
+    def slide(k,v):pg.evaluate("([k,v])=>{const e=document.querySelector(`[data-in=${k}]`);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}",[k,v])
+    need('free',T('oFree'),'$53,430');need('share',V('share'),'39%');need('room',pg.text_content('#oRoom'),'$300')
+    slide('rate',40);need('tax at 40%',(V('tax'),T('oFree')),('$18,400','$46,530'));slide('trades',250000);need('trades capped at the total',(V('trades'),T('oFree')),('$137,330','$0'))
+    slide('cash',0);slide('broker',0);need('nothing entered',(T('oFree'),V('share')),('$0','0%'));pg.click('#reset');need('reset',T('oFree'),'$53,430')
+    pg.click('[data-tab=funded]');need('funded tab',(pg.is_visible('#oRoom'),pg.is_visible('#oFree')),(True,False));slide('size',100000);need('100K account',(T('oRoom'),pg.text_content('[data-v=floor]')),('$600','$96,000'))
+    slide('limit',10);need('10% limit',(pg.text_content('[data-v=floor]'),T('oRoom')),('$90,000','$6,600'));slide('bal',90000);need('closed',V('roomText'),'The account is closed.')
+    pg.click('.ss button >> nth=2');need('picture',(pg.get_attribute('.ss button >> nth=2','aria-pressed'),'bright line' in pg.inner_text('.cap')),('true',True))
     calls=[]
     def wl(r):
         calls.append(r.request.post_data);r.fulfill(status=200 if len(calls)>1 else 429,content_type='application/json',headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'},body='{"accepted":true}' if len(calls)>1 else '{"error":"Please wait before trying again."}')
     pg.route('**/webWaitlist',lambda r:wl(r) if r.request.method=='POST' else r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}))
-    pg.fill('#fullName','Ada Test');pg.fill('#email','ada@example.com');pg.check('#consent');pg.click('#submitBtn');pg.wait_for_timeout(300);print('err:',T('message'));pg.click('#submitBtn');pg.wait_for_timeout(300);print('ok:',T('successView'),calls)
+    pg.fill('#fullName','Ada Test');pg.fill('#email','ada@example.com');pg.check('#consent');pg.click('#submitBtn');pg.wait_for_timeout(300);need('waitlist error',T('message'),'Please wait before trying again.');pg.click('#submitBtn');pg.wait_for_timeout(300);need('waitlist joined',('You are on the waitlist' in T('successView'),json.loads(calls[-1])['email']),(True,'ada@example.com'))
     pg.goto(U+'product-preview.html');pg.wait_for_timeout(200)
     big=lambda:pg.inner_text('.hero-n .big');print('app',big(),pg.inner_text('.keys'),pg.inner_text('.warnbox'))
     pg.click('[data-do=clear]');pg.click('#dlg [type=submit]');print('cleared',big())

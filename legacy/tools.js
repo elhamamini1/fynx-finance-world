@@ -7,20 +7,6 @@
   const copyBtn = (id, text) => { $(id).onclick = async () => { try { await navigator.clipboard.writeText(text()); $(id).textContent = 'Copied'; } catch (e) { $(id).textContent = 'Copying was blocked'; } setTimeout(() => { $(id).textContent = 'Copy this list'; }, 2500); }; };
   const portal = v => { const part = (t, r) => r.length ? `<h3>${t}</h3>${r.map(([a, b]) => `<p><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ''}</p>`).join('')}` : ''; return part('Start here', [...(v.first ? [['Call ' + v.first, '']] : []), ...v.steps.map(s => [s, ''])]) + part('People who can help', v.people.map(p => [p.name, L.ROLES[p.role] + ', ' + p.phone])) + part('Accounts and assets', v.assets.map(a => [a.name + ('value' in a ? ', ' + money(a.value) : ''), a.first])) + part('Papers', v.docs.map(d => [d.name, d.where])) || '<p class="nothing">Nothing here yet. You would have to search the house, the email and the phone, and guess.</p>'; };
 
-  if ($('demo')) {
-    const p = window.FynxLegacySample(), me = p.contacts[0], full = { steps: true, people: true, assets: ['s2', 's3'], docs: ['d1'], amounts: false, business: false };
-    let shared = false, at = 0, right = 0, r, note = '';
-    const setup = () => { me.grants = shared ? structuredClone(full) : L.NO_GRANTS(); r = L.rehearsal(p, me.id); r.questions = r.questions.filter(q => ['first', 'helper', 'records', 'crypto'].includes(q.id)); at = 0; right = 0; note = ''; };
-    const draw = () => {
-      $('seen').innerHTML = portal(r.view); $('withPlan').setAttribute('aria-pressed', shared); $('noPlan').setAttribute('aria-pressed', !shared);
-      const q = r.questions[at];
-      $('demo').innerHTML = q ? `<p class="fine">Question ${at + 1} of ${r.questions.length}. Jordan cannot be reached. You are his wife, Maya.</p><h3>${esc(q.text)}</h3>${[...q.options, 'I cannot find this'].map(o => `<button type="button" class="opt" data-a="${esc(o)}">${esc(o)}</button>`).join('')}${note ? `<p class="fine" role="status">${esc(note)}</p>` : ''}`
-        : `<h3>You found ${right} of ${r.questions.length} answers.</h3><p>${shared ? 'With a plan, the answers are in one place, and no amounts were shown.' : 'This is where many families would start. Try it again with a plan.'}</p><button type="button" class="btn" id="again">${shared ? 'Start over without a plan' : 'Try it with a plan'}</button>`;
-      document.querySelectorAll('#demo [data-a]').forEach(b => { b.onclick = () => { const ok = q.truth.includes(b.dataset.a); right += ok; note = ok ? 'Found it.' : `Not found. ${shared ? 'Look at the page Jordan shared.' : 'No one wrote it down for you.'}`; at++; draw(); }; });
-      if ($('again')) $('again').onclick = () => { shared = !shared; setup(); draw(); };
-    };
-    $('withPlan').onclick = () => { shared = true; setup(); draw(); }; $('noPlan').onclick = () => { shared = false; setup(); draw(); }; setup(); draw();
-  }
   if ($('held')) {
     const draw = () => { const self = $('held').value === 'self', phone = $('held').value === 'app', st = self || phone ? L.SELF_STEPS : L.HELD_STEPS;
       const rec = self ? ['Which coins are on it, not how much', 'Where the device is kept', 'Where the sealed recovery phrase is kept, and who can get to it', 'Who understands this wallet and can help'] : phone ? ['Which app it is and which phone it is on', 'Where the sealed recovery phrase is kept', 'Whether the phone itself can be unlocked legally by someone', 'Who understands this wallet and can help'] : ['Which exchange it is', 'The email address on the account', 'Who your estate representative is', 'Where to find the exchange’s own process for a death'];
